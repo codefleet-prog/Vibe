@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+  One type family (Archivo, variable width + weight) and one accent do all the
+  work on this site. Headlines are the condensed black cut in caps; everything
+  else is the normal width. Lime marks what you can act on, purple only ever
+  appears as the soft light behind the phones.
+*/
+@theme {
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  --color-bg: #0a0a0a;
+  --color-surface: #111113;
+  --color-raised: #17171a;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  --color-ink: #ffffff;
+  --color-body: #b1b1b8;
+  --color-mute: #8a8a93;
+  --color-faint: #6b6b74;
+
+  --color-lime: #94ff00;
+  --color-purple: #9100ff;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: #0a0a0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------- type */
+
+/* Condensed black caps: the poster voice. Size comes from the element. */
+@utility display {
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
+  color: var(--color-ink);
+}
+
+/* Small caps label in the normal width. Replaces every monospace tag. */
+@utility label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+@layer components {
+  .section-title {
+    text-wrap: balance;
+    font-size: clamp(2.75rem, 11vw, 5rem);
+  }
+  @media (min-width: 64rem) {
+    .section-title {
+      font-size: clamp(4rem, 6.2vw, 6rem);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- layout */
+
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 80rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@layer components {
+  /* The lime ring on the drawn Settings row, breathing like the app's flash. */
+  @keyframes claim-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 1.5px rgb(148 255 0 / 0.75), 0 0 0 0 rgb(148 255 0 / 0.22);
+    }
+    50% {
+      box-shadow: 0 0 0 1.5px rgb(148 255 0 / 0.95), 0 0 0 7px rgb(148 255 0 / 0);
+    }
+  }
+  .claim-pulse {
+    box-shadow: 0 0 0 1.5px rgb(148 255 0 / 0.75);
+    animation: claim-pulse 2.4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .claim-pulse {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- links */
+
+/* A text link inside running copy. */
+@utility link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+  &:hover {
+    color: var(--color-lime);
+  }
+}
